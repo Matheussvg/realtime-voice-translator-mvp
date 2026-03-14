@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: realtime-voice-translator-mvp
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRANSLATION_PROVIDER
+        value: mock
+      - key: STT_PROVIDER
+        value: mock
+      - key: TTS_PROVIDER
+        value: mock

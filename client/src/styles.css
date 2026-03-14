@@ -1,0 +1,625 @@
+:root {
+  --bg: #f4efe7;
+  --bg-strong: #1e2a2f;
+  --panel: rgba(255, 250, 244, 0.92);
+  --panel-dark: linear-gradient(180deg, rgba(26, 40, 44, 0.98), rgba(17, 26, 30, 0.96));
+  --panel-border: rgba(36, 55, 61, 0.12);
+  --text: #1b2426;
+  --text-soft: #5f6b6f;
+  --text-inverse: #f7f1ea;
+  --accent: #cb5c36;
+  --accent-strong: #ab3e1a;
+  --accent-soft: #f6d7c6;
+  --secondary: #21434b;
+  --secondary-soft: #d8ece8;
+  --success: #1e8a60;
+  --warning: #c17d1a;
+  --danger: #b93b34;
+  --shadow: 0 24px 80px rgba(24, 30, 33, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(203, 92, 54, 0.12), transparent 26%),
+    radial-gradient(circle at right 20%, rgba(33, 67, 75, 0.14), transparent 24%),
+    linear-gradient(180deg, #f8f2ea 0%, #f1e7dc 48%, #ebe2d5 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(27, 36, 38, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 36, 38, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.hero,
+.room-layout {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.hero__copy {
+  width: min(760px, 100%);
+  display: grid;
+  gap: 16px;
+  padding: 28px 0 8px;
+}
+
+.eyebrow,
+.section-kicker,
+.field-label,
+.detail-card__label {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+.eyebrow,
+.section-kicker {
+  color: var(--accent-strong);
+}
+
+.hero__copy h1 {
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  line-height: 0.93;
+  max-width: 11ch;
+}
+
+.hero__lead {
+  max-width: 55ch;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.info-chip {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.74);
+  border: 1px solid rgba(36, 55, 61, 0.1);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.panel-dark {
+  color: var(--text-inverse);
+  background: var(--panel-dark);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.panel-dark .panel__intro p,
+.panel-dark .language-picker__header p,
+.panel-dark .room-link,
+.panel-dark .field-label {
+  color: rgba(247, 241, 234, 0.72);
+}
+
+.panel__intro {
+  display: grid;
+  gap: 8px;
+}
+
+.panel__intro p,
+.language-picker__header p,
+.detail-card,
+.logs,
+.field,
+.room-link {
+  color: inherit;
+}
+
+.home-panel {
+  display: grid;
+  gap: 22px;
+}
+
+.home-actions {
+  display: grid;
+  grid-template-columns: 1.1fr minmax(280px, 420px);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.join-form {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(36, 55, 61, 0.08);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-card,
+.detail-card,
+.participant-card,
+.connect-panel {
+  border-radius: var(--radius-md);
+}
+
+.feature-card {
+  background: rgba(255, 250, 244, 0.84);
+  border: 1px solid rgba(36, 55, 61, 0.08);
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+  min-height: 180px;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+}
+
+.feature-card p,
+.panel__intro p,
+.language-picker__header p,
+.room-link,
+.log-highlight,
+.detail-card__label,
+.field span,
+.participant-card p {
+  color: var(--text-soft);
+}
+
+.stack,
+.detail-stack,
+.logs {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid rgba(36, 55, 61, 0.14);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text);
+}
+
+button {
+  min-height: 52px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 18px;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff7f2;
+}
+
+.primary-button--large {
+  min-height: 66px;
+  font-size: 1.05rem;
+}
+
+.secondary-button {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(36, 55, 61, 0.12);
+  color: var(--text);
+}
+
+.danger-button {
+  background: linear-gradient(135deg, #d24d47, #b93b34);
+  color: #fff;
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--secondary);
+  border: 1px solid rgba(36, 55, 61, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.link-button--light {
+  color: var(--text-inverse);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.error-text {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(185, 59, 52, 0.12);
+  color: var(--danger);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.language-picker {
+  display: grid;
+  gap: 14px;
+}
+
+.language-picker__header {
+  display: grid;
+  gap: 6px;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.language-card {
+  text-align: left;
+  min-height: 128px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(36, 55, 61, 0.12);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.language-card.is-selected {
+  background: linear-gradient(180deg, rgba(203, 92, 54, 0.16), rgba(255, 255, 255, 0.9));
+  border-color: rgba(203, 92, 54, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(203, 92, 54, 0.1);
+}
+
+.language-card__code {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(33, 67, 75, 0.08);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.language-card strong {
+  font-size: 1.08rem;
+}
+
+.language-card__hint {
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+.status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  border: 1px solid transparent;
+}
+
+.status-badge.neutral {
+  background: rgba(216, 236, 232, 0.86);
+  color: var(--secondary);
+}
+
+.status-badge.success {
+  background: rgba(30, 138, 96, 0.16);
+  color: var(--success);
+}
+
+.status-badge.warning {
+  background: rgba(193, 125, 26, 0.15);
+  color: var(--warning);
+}
+
+.status-badge.danger {
+  background: rgba(185, 59, 52, 0.15);
+  color: var(--danger);
+}
+
+.room-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.room-stage,
+.room-sidebar {
+  display: grid;
+  gap: 20px;
+}
+
+.room-stage__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.room-stage__header h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.room-link {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.room-link span {
+  display: inline-block;
+  max-width: 100%;
+  word-break: break-word;
+  color: var(--text-inverse);
+}
+
+.connect-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.participants-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.participants-grid--room {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.participant-card {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 16px;
+}
+
+.participant-card__top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.participant-card__top p {
+  color: rgba(247, 241, 234, 0.72);
+}
+
+.participant-avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: rgba(203, 92, 54, 0.22);
+  color: #fff7f2;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+.participant-avatar--alt {
+  background: rgba(33, 67, 75, 0.38);
+}
+
+.participant-card__signals,
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions-row--room button {
+  flex: 1 1 220px;
+}
+
+.detail-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(36, 55, 61, 0.08);
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.detail-card strong {
+  font-size: 1.08rem;
+}
+
+.logs {
+  border-top: 1px solid rgba(36, 55, 61, 0.1);
+  padding-top: 14px;
+}
+
+.logs--rich ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.logs--rich li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(36, 55, 61, 0.08);
+}
+
+.logs--rich li strong {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.logs--rich li span {
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .home-actions,
+  .room-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .hero__copy {
+    padding-top: 8px;
+  }
+
+  .hero__copy h1 {
+    max-width: 100%;
+  }
+
+  .language-grid,
+  .participants-grid--room {
+    grid-template-columns: 1fr;
+  }
+
+  .room-stage__header,
+  .actions-row {
+    flex-direction: column;
+  }
+
+  .actions-row--room button,
+  .link-button {
+    width: 100%;
+  }
+
+  .connect-panel,
+  .participant-card,
+  .feature-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+
+  .status-grid,
+  .hero__chips {
+    gap: 8px;
+  }
+
+  .status-badge,
+  .info-chip {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
